@@ -27,7 +27,12 @@ spacy = [
     "spacy>=3.8,<4.0",  # en_core_web_sm 3.8.0 needs spaCy 3.8
     "en-core-web-sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl",
 ]
-gliner = ["implicit-word-network[gliner]>=0.1.0,<0.2"]
+gliner = [
+    "implicit-word-network[gliner]>=0.1.0,<0.2",
+    # torch 2.16 removed torch.jit.script, which transformers < 5.23 (the newest gliner 0.2.30
+    # allows) calls when it imports DeBERTa-v2, the encoder of the GLiNER models
+    "torch<2.16",
+]
 dev = [
     "pytest>=8.0,<10",
     "pytest-cov>=4.0",
