@@ -17,7 +17,7 @@ dependencies = [
     "pydantic-settings>=2.3,<3.0",
     "pyjwt>=2.8,<3.0",
     "python-multipart>=0.0.9",
-    "implicit-word-network>=0.1.0,<0.2",
+    "implicit-word-network>=0.2.0,<0.3",
     "numpy>=1.26,<3.0",
     "scipy>=1.11,<2.0",
 ]
@@ -28,7 +28,7 @@ spacy = [
     "en-core-web-sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl",
 ]
 gliner = [
-    "implicit-word-network[gliner]>=0.1.0,<0.2",
+    "implicit-word-network[gliner]>=0.2.0,<0.3",
     # torch 2.16 removed torch.jit.script, which transformers < 5.23 (the newest gliner 0.2.30
     # allows) calls when it imports DeBERTa-v2, the encoder of the GLiNER models
     "torch<2.16",
