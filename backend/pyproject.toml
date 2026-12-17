@@ -5,9 +5,12 @@ description = "ECCE backend: explore text corpora as implicit entity networks (F
 authors = [{ name = "Julian Schelb", email = "julian.schelb@uni-konstanz.de" }]
 readme = "README.md"
 license = { text = "MIT" }
-requires-python = ">=3.11,<3.14"
+requires-python = ">=3.11,<3.15"
 dependencies = [
-    "fastapi>=0.115,<1.0",
+    # 0.117: routes annotated `-> None` may answer 204 (DELETE /api/admin/corpora/{slug})
+    "fastapi>=0.117,<1.0",
+    # 0.48: RFC 9110 status names (HTTP_422_UNPROCESSABLE_CONTENT, HTTP_413_CONTENT_TOO_LARGE)
+    "starlette>=0.48",
     "uvicorn[standard]>=0.30,<1.0",
     "sqlmodel>=0.0.22,<0.1",
     "pydantic>=2.7,<3.0",
@@ -21,7 +24,7 @@ dependencies = [
 
 [project.optional-dependencies]
 spacy = [
-    "spacy>=3.7,<4.0",
+    "spacy>=3.8,<4.0",  # en_core_web_sm 3.8.0 needs spaCy 3.8
     "en-core-web-sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl",
 ]
 gliner = ["implicit-word-network[gliner]>=0.1.0,<0.2"]
