@@ -3,12 +3,22 @@ updates:
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: monthly }
+    groups:
+      actions:
+        patterns: ["*"]
   - package-ecosystem: pip
     directory: /backend
     schedule: { interval: monthly }
+    groups:
+      backend:
+        patterns: ["*"]
+        update-types: [minor, patch]
   - package-ecosystem: npm
     directory: /frontend
     schedule: { interval: monthly }
     groups:
+      # Minor and patch updates come as one PR; every major version gets a PR of its own, so a
+      # breaking major (such as Tailwind CSS 4) no longer holds back all the other updates.
       frontend:
         patterns: ["*"]
+        update-types: [minor, patch]

@@ -59,6 +59,9 @@ export default defineConfig({
     },
   },
   build: {
+    // Vite 6's default browser targets. Vite 7+ defaults to Baseline Widely Available
+    // (Safari 16.4, Chrome 111), which would drop readers on older devices.
+    target: ["es2020", "edge88", "firefox78", "chrome87", "safari14"],
     outDir: "dist",
     sourcemap: false,
     chunkSizeWarningLimit: 900,
