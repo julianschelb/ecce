@@ -1,6 +1,6 @@
 # Full-stack image (used by Railway): builds the React app and serves it from FastAPI.
 # --------------------------------------------------------------------------- frontend
-FROM node:22-alpine AS frontend
+FROM node:24-alpine AS frontend
 WORKDIR /web
 COPY frontend/package.json frontend/package-lock.json ./
 RUN npm ci --no-audit --no-fund
@@ -10,7 +10,7 @@ RUN npm run build
 # --------------------------------------------------------------------------- backend deps
 FROM python:3.12-slim AS builder
 ENV PIP_NO_CACHE_DIR=1 UV_SYSTEM_PYTHON=1
-COPY --from=ghcr.io/astral-sh/uv:0.5 /uv /usr/local/bin/uv
+COPY --from=ghcr.io/astral-sh/uv:0.13 /uv /usr/local/bin/uv
 WORKDIR /app
 COPY backend/pyproject.toml backend/README.md ./
 COPY backend/app ./app

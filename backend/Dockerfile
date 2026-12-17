@@ -4,7 +4,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 UV_SYSTEM_PY
 WORKDIR /app
 
 FROM base AS builder
-COPY --from=ghcr.io/astral-sh/uv:0.5 /uv /usr/local/bin/uv
+COPY --from=ghcr.io/astral-sh/uv:0.13 /uv /usr/local/bin/uv
 COPY pyproject.toml README.md ./
 COPY app ./app
 # CPU-only torch wheels are not needed: the default extractor is spaCy (small, CPU).
