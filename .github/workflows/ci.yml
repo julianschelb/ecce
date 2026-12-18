@@ -91,4 +91,8 @@ jobs:
           curl -sf http://127.0.0.1:8000/api/corpora | grep -q alice-in-wonderland || { docker logs ecce; exit 1; }
           curl -sf -o /dev/null http://127.0.0.1:8000/corpus/alice-in-wonderland || { docker logs ecce; exit 1; }
           curl -sf http://127.0.0.1:8000/api/corpora/alice-in-wonderland/pages/1 | grep -q '"opens_document":true' || { docker logs ecce; exit 1; }
+          # the seeds are pre-extracted, so run the spaCy extractor once: EXTRACTOR=auto picks it
+          # whenever spacy is installed, and a broken install would only show when a corpus is built
+          docker exec ecce python -c "import sys; from app.core.config import get_settings; from app.services.extraction import create_extractor; doc = create_extractor(get_settings(), 'spacy').annotate_text('Alice followed the White Rabbit from Oxford to London.'); found = [(m.text, m.label) for m in doc.mentions]; print('Python', sys.version.split()[0], found); assert found" || { docker logs ecce; exit 1; }
+          docker image ls ecce:ci --format 'Image size: {{.Size}}'
           docker rm -f ecce

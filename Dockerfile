@@ -8,7 +8,7 @@ COPY frontend/ .
 RUN npm run build
 
 # --------------------------------------------------------------------------- backend deps
-FROM python:3.12-slim AS builder
+FROM python:3.13-slim AS builder
 ENV PIP_NO_CACHE_DIR=1 UV_SYSTEM_PYTHON=1
 COPY --from=ghcr.io/astral-sh/uv:0.13 /uv /usr/local/bin/uv
 WORKDIR /app
@@ -17,11 +17,11 @@ COPY backend/app ./app
 RUN uv pip install --no-cache ".[spacy]"
 
 # --------------------------------------------------------------------------- runtime
-FROM python:3.12-slim AS runtime
+FROM python:3.13-slim AS runtime
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 RUN useradd --create-home --uid 1000 ecce
 WORKDIR /app
-COPY --from=builder /usr/local/lib/python3.12/site-packages /usr/local/lib/python3.12/site-packages
+COPY --from=builder /usr/local/lib/python3.13/site-packages /usr/local/lib/python3.13/site-packages
 COPY --from=builder /usr/local/bin /usr/local/bin
 COPY --chown=ecce:ecce backend/app ./app
 COPY --chown=ecce:ecce backend/data/seed ./seed

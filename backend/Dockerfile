@@ -1,5 +1,5 @@
 # ECCE backend (API only). For the single-image full-stack build see ../Dockerfile.
-FROM python:3.12-slim AS base
+FROM python:3.13-slim AS base
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 UV_SYSTEM_PYTHON=1
 WORKDIR /app
 
@@ -12,7 +12,7 @@ RUN uv pip install --no-cache ".[spacy]"
 
 FROM base AS runtime
 RUN useradd --create-home --uid 1000 ecce
-COPY --from=builder /usr/local/lib/python3.12/site-packages /usr/local/lib/python3.12/site-packages
+COPY --from=builder /usr/local/lib/python3.13/site-packages /usr/local/lib/python3.13/site-packages
 COPY --from=builder /usr/local/bin /usr/local/bin
 COPY --chown=ecce:ecce app ./app
 COPY --chown=ecce:ecce data/seed ./seed
