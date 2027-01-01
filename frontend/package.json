@@ -29,7 +29,7 @@
     "postcss": "^8.5.35",
     "rollup-plugin-license": "^3.7.2",
     "swagger-ui-dist": "^5.36.0",
-    "tailwindcss": "^3.4.19",
+    "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2",
     "vite": "^8.4.4"
   }
